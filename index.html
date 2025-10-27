@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qibla Direction Finder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕌 Qibla Direction Finder</h1>
+            <p>Find the direction to Mecca for Islamic prayers</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('map-tab')">Map Location</button>
+            <button class="tab-button" onclick="showTab('coordinates-tab')">GPS Coordinates</button>
+            <button class="tab-button" onclick="showTab('address-tab')">Address Search</button>
+            <button class="tab-button" onclick="showTab('solar-tab')">Solar Shadow</button>
+            <button class="tab-button" onclick="showTab('floorplan-tab')">Floor Plan</button>
+        </div>
+
+        <!-- Map Tab -->
+        <div id="map-tab" class="tab-content active">
+            <div class="controls">
+                <button id="use-gps" class="btn">📍 Use My Location</button>
+                <span class="info">Click on the map to set your location</span>
+            </div>
+            <div id="map"></div>
+        </div>
+
+        <!-- Coordinates Tab -->
+        <div id="coordinates-tab" class="tab-content">
+            <div class="form-group">
+                <label for="latitude">Latitude:</label>
+                <input type="number" id="latitude" step="any" placeholder="e.g., 40.7128">
+            </div>
+            <div class="form-group">
+                <label for="longitude">Longitude:</label>
+                <input type="number" id="longitude" step="any" placeholder="e.g., -74.0060">
+            </div>
+            <button id="calculate-coords" class="btn">Calculate Direction</button>
+        </div>
+
+        <!-- Address Tab -->
+        <div id="address-tab" class="tab-content">
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <input type="text" id="address" placeholder="Enter your address">
+            </div>
+            <button id="search-address" class="btn">Search & Calculate</button>
+        </div>
+
+        <!-- Solar Shadow Tab -->
+        <div id="solar-tab" class="tab-content">
+            <div class="solar-info">
+                <h3>🌞 Solar Shadow Method</h3>
+                <p>Twice a year, the sun is directly above the Kaaba in Mecca. During these times, shadows point directly toward Mecca from anywhere on Earth.</p>
+                
+                <div class="solar-times">
+                    <div class="solar-event">
+                        <h4>First Event: May 27, 2025</h4>
+                        <p><strong>Time:</strong> 12:18 PM Saudi Arabia Standard Time (SAST)</p>
+                        <p><strong>UTC:</strong> 9:18 AM</p>
+                    </div>
+                    <div class="solar-event">
+                        <h4>Second Event: July 15, 2025</h4>
+                        <p><strong>Time:</strong> 12:27 PM Saudi Arabia Standard Time (SAST)</p>
+                        <p><strong>UTC:</strong> 9:27 AM</p>
+                    </div>
+                </div>
+
+                <div class="current-time-info">
+                    <h4>Current Time Check</h4>
+                    <p id="current-time"></p>
+                    <p id="next-event"></p>
+                    <div id="shadow-status" class="shadow-status"></div>
+                </div>
+
+                <div class="instructions">
+                    <h4>How to Use Solar Shadow Method:</h4>
+                    <ol>
+                        <li>Wait for one of the solar events above</li>
+                        <li>Place a vertical stick or pole in the ground</li>
+                        <li>At the exact time, observe the shadow direction</li>
+                        <li>The shadow points directly toward Mecca</li>
+                        <li>Use a compass to measure the bearing</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floor Plan Tab -->
+        <div id="floorplan-tab" class="tab-content">
+            <div class="form-group">
+                <label for="floorplan-upload">Upload Floor Plan (North-up oriented):</label>
+                <input type="file" id="floorplan-upload" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label for="plan-latitude">Your Location - Latitude:</label>
+                <input type="number" id="plan-latitude" step="any" placeholder="e.g., 40.7128">
+            </div>
+            <div class="form-group">
+                <label for="plan-longitude">Your Location - Longitude:</label>
+                <input type="number" id="plan-longitude" step="any" placeholder="e.g., -74.0060">
+            </div>
+            <button id="overlay-direction" class="btn">Show Qibla on Floor Plan</button>
+            <div id="floorplan-container"></div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results hidden">
+            <h3>Qibla Direction</h3>
+            <div class="direction-display">
+                <div class="compass">
+                    <div id="qibla-arrow" class="arrow">➤</div>
+                </div>
+                <div class="direction-info">
+                    <p><strong>Direction:</strong> <span id="direction-degrees"></span>°</p>
+                    <p><strong>Bearing:</strong> <span id="direction-bearing"></span></p>
+                    <p><strong>Distance to Mecca:</strong> <span id="distance"></span> km</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
