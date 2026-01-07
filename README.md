@@ -155,6 +155,30 @@ We welcome contributions! Here's how you can help:
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+## 📜 Third-Party Licenses
+
+This project uses the following open-source libraries and services:
+
+### Leaflet.js
+- **License**: BSD 2-Clause License
+- **URL**: https://leafletjs.com/
+- **Usage**: Interactive mapping and visualization
+- **Attribution**: © Leaflet contributors
+
+### OpenStreetMap
+- **License**: Open Data Commons Open Database License (ODbL)
+- **URL**: https://www.openstreetmap.org/copyright
+- **Usage**: Map tiles and geocoding (Nominatim)
+- **Attribution**: © OpenStreetMap contributors
+- **Terms**: Map data is available under the ODbL license. Any derivative works must also be made available under the same license.
+
+### Nominatim (OpenStreetMap Geocoding)
+- **License**: ODbL (same as OpenStreetMap)
+- **URL**: https://nominatim.org/
+- **Usage**: Address geocoding and location search
+- **Rate Limits**: Please respect usage policies - no heavy automated requests
+- **Attribution**: Powered by OpenStreetMap Nominatim
+
 ## 🙏 Acknowledgments
 
 - **OpenStreetMap** community for map data and geocoding services

@@ -98,16 +98,30 @@
                 <label for="floorplan-upload">Upload Floor Plan (North-up oriented):</label>
                 <input type="file" id="floorplan-upload" accept="image/*">
             </div>
-            <div class="form-group">
-                <label for="plan-latitude">Your Location - Latitude:</label>
-                <input type="number" id="plan-latitude" step="any" placeholder="e.g., 40.7128">
+            
+            <div class="gps-section">
+                <h3>GPS Coordinates</h3>
+                <p class="section-info">Enter your location's GPS coordinates to overlay the Qibla direction on your floor plan</p>
+                
+                <div class="coordinates-grid">
+                    <div class="form-group">
+                        <label for="plan-latitude">Latitude:</label>
+                        <input type="number" id="plan-latitude" step="any" placeholder="e.g., 40.7128" min="-90" max="90">
+                        <span class="input-hint">Range: -90° to 90°</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-longitude">Longitude:</label>
+                        <input type="number" id="plan-longitude" step="any" placeholder="e.g., -74.0060" min="-180" max="180">
+                        <span class="input-hint">Range: -180° to 180°</span>
+                    </div>
+                </div>
+                
+                <button id="use-gps-floorplan" class="btn btn-secondary">📍 Use My Current Location</button>
             </div>
-            <div class="form-group">
-                <label for="plan-longitude">Your Location - Longitude:</label>
-                <input type="number" id="plan-longitude" step="any" placeholder="e.g., -74.0060">
-            </div>
+            
             <button id="overlay-direction" class="btn">Show Qibla on Floor Plan</button>
             <div id="floorplan-container"></div>
+            <button id="download-floorplan" class="btn btn-secondary hidden" style="margin-top: 20px;">⬇️ Download Floor Plan with Arrow</button>
         </div>
 
         <!-- Results -->
@@ -124,6 +138,15 @@
                 </div>
             </div>
         </div>
+
+        <footer class="attribution-footer">
+            <p>
+                <a href="./LICENSE" target="_blank">MIT License</a> •
+                <a href="https://leafletjs.com/" target="_blank">Leaflet</a> •
+                <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> •
+                <a href="https://nominatim.org/" target="_blank">Nominatim</a>
+            </p>
+        </footer>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

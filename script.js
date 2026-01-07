@@ -98,6 +98,25 @@ function setupEventListeners() {
     // Floor plan upload
     document.getElementById('floorplan-upload').addEventListener('change', handleFloorPlanUpload);
     
+    // Floor plan GPS button
+    document.getElementById('use-gps-floorplan').addEventListener('click', function() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    document.getElementById('plan-latitude').value = lat;
+                    document.getElementById('plan-longitude').value = lng;
+                },
+                function(error) {
+                    alert('Error getting your location: ' + error.message);
+                }
+            );
+        } else {
+            alert('Geolocation is not supported by this browser.');
+        }
+    });
+    
     // Floor plan overlay
     document.getElementById('overlay-direction').addEventListener('click', function() {
         const lat = parseFloat(document.getElementById('plan-latitude').value);
@@ -110,6 +129,9 @@ function setupEventListeners() {
         
         overlayQiblaOnFloorPlan(lat, lng);
     });
+    
+    // Download floor plan with arrow
+    document.getElementById('download-floorplan').addEventListener('click', downloadFloorPlanWithArrow);
 }
 
 // Set user location and calculate Qibla
@@ -317,6 +339,99 @@ function overlayQiblaOnFloorPlan(lat, lng) {
     
     // Show results
     displayResults(direction);
+    
+    // Show download button
+    document.getElementById('download-floorplan').classList.remove('hidden');
+}
+
+// Download floor plan with arrow overlay
+function downloadFloorPlanWithArrow() {
+    const floorplanImage = document.getElementById('floorplan-image');
+    const wrapper = floorplanImage.parentElement;
+    
+    if (!floorplanImage || !wrapper.querySelector('.qibla-overlay')) {
+        alert('Please overlay the Qibla direction first');
+        return;
+    }
+    
+    // Load the image to get its natural dimensions
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function() {
+        // Create a canvas with the natural image dimensions
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = img.width;
+        canvas.height = img.height;
+        
+        // Draw the floor plan image at full resolution
+        ctx.drawImage(img, 0, 0);
+        
+        // Get the direction from the results
+        const directionDegrees = parseFloat(document.getElementById('direction-degrees').textContent);
+        const directionBearing = document.getElementById('direction-bearing').textContent;
+        
+        // Calculate center position
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        
+        // Draw the arrow line
+        // Use the same rotation as the web display: direction.degrees - 90
+        // because the line starts pointing East (90°) in CSS
+        const rotationAngle = directionDegrees - 90;
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(rotationAngle * Math.PI / 180);
+        
+        // Draw line
+        ctx.strokeStyle = '#dc3545';
+        ctx.lineWidth = Math.max(4, canvas.width / 200); // Scale line width with image
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-canvas.width / 3, 0);
+        ctx.lineTo(canvas.width / 3, 0);
+        ctx.stroke();
+        
+        // Draw arrow head
+        const arrowSize = canvas.width / 30;
+        ctx.fillStyle = '#dc3545';
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 3, 0);
+        ctx.lineTo(canvas.width / 3 - arrowSize, -arrowSize / 2);
+        ctx.lineTo(canvas.width / 3 - arrowSize, arrowSize / 2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw mosque emoji at the end
+        ctx.font = `bold ${Math.max(24, canvas.width / 20)}px Arial`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🕌', canvas.width / 3 + arrowSize, 0);
+        
+        ctx.restore();
+        
+        // Draw direction text at bottom
+        ctx.fillStyle = '#dc3545';
+        ctx.font = `bold ${Math.max(16, canvas.width / 40)}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`Qibla: ${directionDegrees}° (${directionBearing})`, centerX, canvas.height - 20);
+        
+        // Convert canvas to blob and download
+        canvas.toBlob(function(blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `floorplan-qibla-${new Date().getTime()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+    };
+    
+    img.src = floorplanImage.src;
 }
 
 // Tab switching functionality
